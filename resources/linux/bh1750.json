@@ -1,0 +1,30 @@
+{
+    "debug": false,
+    "write": false,
+    "rx-filter": "0,0,0,-,0,0,0,-",
+    "max-queue-size": 32000,
+    "interval": 10,
+    "vscp-class": 10,
+    "coding": "float",
+    "index": 0,
+    "zone": 0,
+    "subzone": 0,
+    "auto-range": true,
+    "mode": "high",
+    "mtreg": 69,
+    "autodetect": true,
+    "autodetect-devices": [],
+    "report-errors": true,
+    "sensors": [],
+    "logging": {
+        "console-enable-log": false,
+        "console-log-level": "info",
+        "console-pattern": "[vscpl2drv-rpi-bh1750 %c] [%^%l%$] %v",
+        "file-enable-log": true,
+        "file-log-level": "info",
+        "file-pattern": "[vscpl2drv-rpi-bh1750 %c] [%^%l%$] %v",
+        "file-path": "/var/log/vscp/vscpl2drv-rpi-bh1750.log",
+        "file-max-size": 5242880,
+        "file-max-files": 7
+    }
+}
