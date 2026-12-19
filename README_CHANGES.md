@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.2-alpha - 2026-12-19
+
+First alpha: tested with simulated sensors only, not yet on a Raspberry Pi with a real sensor.
+
 - First version of the driver: reads BH1750 ambient light sensors on Linux I²C buses (Raspberry Pi 32-bit and 64-bit and other Linux computers) through the kernel's i2c-dev interface, and sends the illuminance in lux as VSCP measurement events (CLASS1.MEASUREMENT float, string or normalized, CLASS1.MEASUREMENT32/64, CLASS1.MEASUREZONE, CLASS2.MEASUREMENT_FLOAT or CLASS2.MEASUREMENT_STR).
 - Autodetection: both BH1750 addresses (0x23 and 0x5C) on every `/dev/i2c-*` bus are looked at. Sensors can also be listed with their own address, index, zone, subzone and calibration factor and offset.
 - Automatic range: the mode and measurement time register are picked by the light, from 0.11 lx per count in the dark to about 120 000 lx in sunlight; or fixed ones are used. One-time measurements: the sensor is powered down between readings.
