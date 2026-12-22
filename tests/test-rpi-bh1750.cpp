@@ -239,6 +239,23 @@ main(int argc, char *argv[])
     firstEvent("\"sensors\" : [ { \"device\" : \"simulate:1000\" } ], \"auto-range\" : false, \"mode\" : \"low\"", e);
   check(ok && near(getFloat(&e.data[1]), 1000), "Fixed mode low: 1000");
 
+  // ---- Logging ----
+
+  {
+    // A log file that cannot be opened must not stop the driver
+    std::string cfg = "{ \"interval\" : 1, \"autodetect\" : false, " +
+                      std::string("\"sensors\" : [ { \"device\" : \"simulate:20000\" } ]") +
+                      ", \"logging\" : { \"console-enable-log\" : false, \"file-enable-log\" : true, "
+                      "\"file-path\" : \"/does-not-exist/vscpl2drv-test.log\" } }";
+    long h = pOpen(cfg.c_str(), (const char *) g_guid);
+    check(0 != h, "A log file that cannot be opened: VSCPOpen still works");
+    if (h) {
+      event_t e;
+      check(receive(h, e), "A log file that cannot be opened: readings are sent");
+      pClose(h);
+    }
+  }
+
   // ---- Interval ----
 
   {
