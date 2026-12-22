@@ -7,6 +7,13 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.4-alpha - 2026-12-22
+
+Second alpha: tested with simulated sensors only, not yet on a Raspberry Pi with a real sensor.
+
+- A log file that cannot be opened no longer stops the driver: it is reported and the driver goes on without it. The file sink is only made when file logging is on.
+- Debug and trace output now reaches the log sinks when their level asks for it (the logger level no longer holds it back).
+
 ## v2026.12.2-alpha - 2026-12-19
 
 First alpha: tested with simulated sensors only, not yet on a Raspberry Pi with a real sensor.
