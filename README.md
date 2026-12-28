@@ -8,6 +8,8 @@
 
 <img src="./logo.png" width="100">
 
+**Documentation:** <https://grodansparadis.github.io/vscpl2drv-rpi-bh1750/>
+
   * **Available for**: Linux (Raspberry Pi 32-bit and 64-bit, and other Linux computers with I²C)
   * **Driver**: libvscpl2drv-rpi-bh1750.so
 
